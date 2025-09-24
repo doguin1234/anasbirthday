@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Feliz Aniversário!</title>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="gift-box" onclick="showVideo()">
+            <div class="gift-base">
+                <div class="ribbon-vertical"></div>
+                <div class="ribbon-horizontal"></div>
+            </div>
+            <div class="gift-lid">
+                <div class="bow">
+                    <div class="bow-left"></div>
+                    <div class="bow-right"></div>
+                    <div class="bow-center"></div>
+                </div>
+            </div>
+            <p class="gift-text">Clique para abrir</p>
+        </div>
+        
+        <div id="video-container" class="video-container">
+            <h2 class="surprise-title">21/10! O Grande Dia!</h2>
+            <iframe id="birthday-video" width="80%" height="450" 
+                    src="https://www.youtube.com/embed/riTovhp96D4?autoplay=1&enablejsapi=1" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen></iframe>
+            <!-- O botão foi MOVIDO para fora do video-container, diretamente no body -->
+        </div>
+    </div>
+    
+    <!-- Botão movido para aqui: filho direto do body, para posicionamento fixed na tela toda -->
+    <button id="next-screen-btn" class="next-screen-btn" onclick="goToNextScreen()">Ir para próxima tela</button>
+    
+    <!-- YouTube Iframe API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>

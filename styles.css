@@ -1,0 +1,301 @@
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0017 0%, #000000 100%);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.gift-box {
+    position: relative;
+    width: 250px;
+    height: 280px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.gift-box:hover {
+    transform: scale(1.05) translateY(-5px);
+}
+
+.gift-base {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 200px;
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 100px;
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    border-radius: 15px 15px 5px 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 3;
+}
+
+.ribbon-vertical {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 25px;
+    height: 250px;
+    background: linear-gradient(90deg, #f39c12, #e67e22);
+    border-radius: 12px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+.ribbon-horizontal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 257px;
+    height: 25px;
+    background: linear-gradient(180deg, #f39c12, #e67e22);
+    border-radius: 12px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+.bow {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 50px;
+}
+
+.bow-left,
+.bow-right {
+    position: absolute;
+    width: 25px;
+    height: 35px;
+    background: linear-gradient(45deg, #8e44ad, #732d91);
+    border-radius: 50% 10px 50% 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.bow-left {
+    left: 5px;
+    transform: rotate(-30deg);
+}
+
+.bow-right {
+    right: 5px;
+    transform: rotate(30deg);
+}
+
+.bow-center {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 20px;
+    background: linear-gradient(180deg, #732d91, #5b2c6f);
+    border-radius: 3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.gift-text {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    animation: glow 2s ease-in-out infinite alternate;
+    white-space: nowrap;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+    to {
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+}
+
+.video-container {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+    background: rgba(18, 0, 31, 0.8);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    animation: slideIn 1s ease-out forwards;
+}
+
+.surprise-title {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: bounce 1s ease-in-out;
+}
+
+@keyframes slideIn {
+    0% {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+#birthday-video {
+    width: 90%;
+    max-width: 800px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(77, 77, 77, 0.3);
+}
+
+/* Partículas */
+.particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    animation: particleAnimation 2s ease-out forwards;
+}
+
+@keyframes particleAnimation {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 1;
+        scale: 1;
+    }
+    50% {
+        opacity: 0.8;
+        scale: 1.2;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) rotate(var(--rotation));
+        opacity: 0;
+        scale: 0.3;
+    }
+}
+
+/* Estilo do botão - Fixed na tela toda, à direita da borda (sem interferência do vídeo) */
+.next-screen-btn {
+    display: none; /* Começa invisível */
+    position: fixed; /* Fixo na viewport (tela inteira) */
+    right: 40px; /* 20px da borda direita da tela */
+    top: 50%; /* Centralizado verticalmente na tela */
+    transform: translateY(-50%); /* Ajusta o centro exato vertical */
+    padding: 15px 30px;
+    background-color: #FFD700;
+    color: #333;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 9999; /* Acima de tudo */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.next-screen-btn:hover {
+    background-color: #f39c12;
+    transform: translateY(-50%) scale(1.05);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .gift-box {
+        width: 200px;
+        height: 230px;
+    }
+    
+    .gift-base {
+        width: 200px;
+        height: 160px;
+    }
+    
+    .gift-lid {
+        width: 200px;
+        height: 80px;
+    }
+    
+    .gift-text {
+        font-size: 16px;
+    }
+    
+    .surprise-title {
+        font-size: 20px;
+    }
+    
+    #birthday-video {
+        width: 95%;
+        height: 250px;
+    }
+    
+    .video-container {
+        margin: 20px;
+        padding: 20px;
+    }
+    
+    /* Responsividade para o botão */
+    .next-screen-btn {
+        right: 10px; /* 10px da borda em mobile */
+        font-size: 16px;
+        padding: 12px 25px;
+    }
+}
